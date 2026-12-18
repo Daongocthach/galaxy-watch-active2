@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="theme-color" content="#0b0f17" />
+  <meta name="viewport" content="width=360, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GW2 Maps</title>
+  <link rel="stylesheet" href="css/style.css?v=6" />
+</head>
+<body>
+  <div id="app" class="screen">
+    <!-- Map image layer -->
+    <img id="mapImg" class="map-img hidden" alt="map" />
+    <!-- Lớp bản đồ mượt: ảnh nền lớn được trượt/xoay bằng transform -->
+    <div id="mapLayer" class="map-layer hidden"></div>
+    <div id="userArrow" class="user-arrow hidden">
+      <svg width="34" height="34" viewBox="0 0 34 34">
+        <circle cx="17" cy="18" r="15" fill="rgba(0,0,0,0.25)"/>
+        <circle cx="17" cy="17" r="15" fill="#fff"/>
+        <circle cx="17" cy="17" r="12" fill="#2563EB"/>
+        <path d="M17 8 L23.5 23 L17 19.5 L10.5 23 Z" fill="#fff"/>
+      </svg>
+    </div>
+
+    <!-- Waiting / setup placeholder -->
+    <div id="placeholder" class="placeholder">
+      <div class="title">GW2 Maps</div>
+      <div id="statusText" class="sub">Chưa kết nối điện thoại</div>
+      <div id="ipHint" class="ip-hint"></div>
+      <button id="btnConfig" class="btn-pill" type="button">Nhập IP ĐT</button>
+    </div>
+
+    <!-- Biển giới hạn tốc độ (chỉ hiện khi đường có biển thật) -->
+    <div id="limitSign" class="limit-sign hidden"><span id="limitNum">50</span></div>
+
+    <!-- Top circular overlay: clock pill + speed/limit -->
+    <div class="top-overlay">
+      <div id="clockText" class="clock-pill">00:00</div>
+      <div id="speedText" class="speed-text hidden">0 km/h</div>
+    </div>
+
+    <!-- Bottom navigation overlay: turn instruction + total distance/time + zoom controls -->
+    <div class="bottom-overlay">
+      <div id="turnBox" class="turn-box hidden">
+        <div id="turnText" class="turn-text"></div>
+        <div id="streetText" class="street-text"></div>
+      </div>
+      <div id="routeSummary" class="route-summary hidden"></div>
+      <div class="controls-row hidden">
+        <button id="btnZoomOut" class="btn-circle" type="button">−</button>
+        <button id="btnIpSmall" class="btn-pill-sm" type="button">IP</button>
+        <button id="btnZoomIn" class="btn-circle" type="button">+</button>
+      </div>
+    </div>
+
+    <!-- Hiện khi trình duyệt chưa cho giữ màn hình sáng: chạm 1 lần để bật -->
+    <div id="awakeHint" class="awake-hint hidden">Chạm để giữ màn hình sáng</div>
+
+    <!-- Simple IP configuration modal -->
+    <div id="ipModal" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-title">IP Companion (:8765)</div>
+        <input id="ipInput" class="ip-input" type="text" placeholder="192.168.1.10" />
+        <div class="modal-actions">
+          <button id="btnCancelIp" class="btn-pill-sm" type="button">Hủy</button>
+          <button id="btnSaveIp" class="btn-pill-sm btn-primary" type="button">Lưu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js?v=6"></script>
+</body>
+</html>
