@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/tvServerUrl"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Companion URL: http://..."
+        android:textIsSelectable="true"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Nhập IP trên vào app GW2 Maps trên đồng hồ (cùng Wi-Fi) để xem bản đồ live.\nHoặc cài trực tiếp gói osm_map_tizen.wgt qua Wi-Fi SDB (cổng 26101):"
+        android:textSize="13sp" />
+
+    <EditText
+        android:id="@+id/etWatchIp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:hint="IP Galaxy Watch Active 2 (vd: 192.168.1.50)"
+        android:inputType="text" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnInstallWgt"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="Cài .wgt lên Watch (Wi-Fi SDB)" />
+
+    <TextView
+        android:id="@+id/tvInstallLog"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:textSize="12sp" />
+</LinearLayout>

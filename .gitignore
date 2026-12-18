@@ -1,0 +1,24 @@
+# Build & generated artifacts
+build/
+dist/
+*.log
+*.apk
+*.aab
+*.wgt
+
+# Local secrets & SDK paths (never commit)
+local.properties
+.env*
+
+# OS / IDE
+.DS_Store
+.idea/
+
+# Android / Gradle
+.gradle/
+
+# Signing keys & certificates (never commit)
+*.pem
+*.p12
+*.jks
+*.keystore
